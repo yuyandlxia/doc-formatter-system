@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node / Vite
+node_modules/
+dist/
+.vite/
+
+# Local runtime state
+.env
+.env.*
+!.env.example
+*.log
+*.err.log
+*.sqlite
+*.sqlite3
+backend/app.db
+backend/uploads/
+backend/outputs/
+backend/media/
+backend/tmp_media_test/
+
+# Generated or private training samples
+backend/training/data/
+
+# Local tool/cache directories
+.codex-tools/
+
+# IDE and OS files
+.vs/
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store
+
+# Large external datasets
+CDLA_DATASET/
+CDLA_DATASET.zip

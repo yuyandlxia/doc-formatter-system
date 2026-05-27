@@ -1,0 +1,14 @@
+{
+  "id2label": {
+    "0": "keywords",
+    "1": "paragraph"
+  },
+  "label2id": {
+    "keywords": 0,
+    "paragraph": 1
+  },
+  "label_counts": {
+    "paragraph": 30,
+    "keywords": 1
+  }
+}

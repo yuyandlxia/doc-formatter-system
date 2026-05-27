@@ -1,0 +1,29 @@
+﻿<template>
+  <div class="container analyze-page">
+    <div class="page-header"><router-link to="/documents" class="back-link">返回文档列表</router-link><h1>结构分析</h1><p class="sub">把原稿段落转换为可检查的结构标签。结果用于编辑器复核和模板导出。</p></div>
+    <div v-if="!doc" class="loading-box glass"><div class="spinner"></div><span>加载中...</span></div>
+    <template v-else>
+      <div class="doc-summary glass"><div class="sum-row"><span class="sum-label">文档名称</span><strong>{{ doc.original_name }}</strong></div><div class="sum-row"><span class="sum-label">当前状态</span><span class="tag" :class="'badge-'+doc.status">{{ statusLabel(doc.status) }}</span></div><div class="sum-row"><span class="sum-label">字数</span><strong>{{ doc.word_count?.toLocaleString() || 0 }}</strong></div></div>
+      <div class="analyze-action glass" v-if="(doc.status === 'uploaded' || doc.status === 'error') && !store.analyzing"><img src="@/assets/icons/pixel-book-library.png" alt="" class="action-orb" /><h2>开始标记段落结构</h2><p>分析会在后端执行。完成后进入编辑器处理低置信度结果。</p><button class="btn btn-primary" :disabled="store.analyzing" @click="startAnalyze"><template v-if="store.analyzing"><div class="spinner mini"></div> 分析中...</template><template v-else>开始分析</template></button></div>
+      <div class="analyzing-box glass" v-else-if="doc.status === 'analyzing' || store.analyzing"><div class="pulse-ring"></div><h2>正在分析文档结构</h2><p>请稍等，系统正在识别段落类型与置信度。</p><div class="progress-bar"><div class="progress-fill" :style="{ width: progress + '%' }"></div></div></div>
+      <div v-else-if="doc.status === 'analyzed' || doc.status === 'done'" class="done-box glass"><div class="done-icon">OK</div><h2>分析完成</h2><p>已识别到 {{ doc.elements?.length || 0 }} 个结构元素。</p><div class="done-actions"><router-link :to="'/editor/' + doc.id" class="btn btn-primary">查看 / 修正结构</router-link><router-link :to="'/export/' + doc.id" class="btn btn-secondary">生成文档</router-link></div><div class="type-summary"><span v-for="(cnt, type) in typeSummary" :key="type" class="type-chip"><span class="type-label">{{ typeLabel(type) }}</span><span class="type-cnt">{{ cnt }}</span></span></div></div>
+    </template>
+  </div>
+</template>
+<script setup>
+// 结构分析页：提交后端异步分析任务，并轮询文档状态直到分析完成。
+import { ref, computed, onMounted, onUnmounted } from 'vue'; import { useRoute } from 'vue-router'; import { useDocumentStore } from '@/stores/document'
+const route=useRoute(), store=useDocumentStore(), doc=computed(()=>store.currentDoc), progress=ref(0); let progressTimer=null
+onMounted(async()=>{ await store.fetchDocument(route.params.id); if(doc.value?.status==='analyzing'){ await waitForAnalysis() } })
+onUnmounted(()=>{ if(progressTimer) clearInterval(progressTimer) })
+async function startAnalyze(){ await waitForAnalysis(true) }
+async function waitForAnalysis(start=false){ animateProgress(); const result=start ? await store.analyzeDocument(route.params.id) : await store.pollStatus(route.params.id, { immediate: true }); if(result?.status==='analyzed' || result?.status==='done'){ progress.value=100; if(progressTimer) clearInterval(progressTimer) } }
+// 后端任务没有实时进度百分比，因此前端用柔和的模拟进度条提示用户等待。
+function animateProgress(){ if(progressTimer) clearInterval(progressTimer); progress.value=0; progressTimer=setInterval(()=>{ if(progress.value<90) progress.value+=Math.random()*4; else clearInterval(progressTimer) },800) }
+const typeSummary=computed(()=>{ const map={}; for(const e of doc.value?.elements || []) map[e.element_type]=(map[e.element_type]||0)+1; return map })
+function statusLabel(status){ return { uploaded:'待分析', analyzing:'分析中', analyzed:'已分析', done:'已完成', error:'出错' }[status] || status }
+function typeLabel(type){ return { title:'标题', author:'作者', affiliation:'单位', heading1:'一级标题', heading2:'二级标题', heading3:'三级标题', heading4:'四级标题', paragraph:'正文', abstract:'摘要', keywords:'关键词', reference:'参考文献', table:'表格', figure:'图片', figure_caption:'图注', table_caption:'表注', list_item:'列表项', formula:'公式', unknown:'未知' }[type] || type }
+</script>
+<style scoped>
+.analyze-page{max-width:880px;display:grid;gap:24px}.loading-box,.doc-summary,.analyze-action,.analyzing-box,.done-box{padding:26px}.loading-box{display:flex;align-items:center;gap:12px;color:var(--text2)}.doc-summary{display:grid;grid-template-columns:1.5fr auto auto;gap:16px}.sum-row{display:grid;gap:4px}.sum-label{color:var(--text3);font-size:.78rem}.analyze-action,.analyzing-box,.done-box{text-align:center}.action-orb,.done-icon{width:58px;height:58px;margin:0 auto 14px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,rgba(36,92,115,.16),rgba(181,138,48,.12));border:1px solid rgba(36,92,115,.18);color:var(--accent);font-family:var(--font-mono);font-weight:900}.action-orb{padding:0;object-fit:contain;image-rendering:pixelated}.analyze-action p,.analyzing-box p,.done-box p{color:var(--text2);margin:6px 0 22px}.mini{width:14px;height:14px}.pulse-ring{width:68px;height:68px;border-radius:50%;border:3px solid var(--accent);margin:0 auto 20px;animation:pulse 1.2s ease-in-out infinite}@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.15);opacity:.56}}.progress-bar{height:7px;background:rgba(36,92,115,.08);border-radius:999px;max-width:460px;margin:24px auto 0;overflow:hidden}.progress-fill{height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .8s ease}.done-actions{display:flex;gap:12px;justify-content:center;margin-bottom:24px;flex-wrap:wrap}.type-summary{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.type-chip{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:5px 12px;background:rgba(255,252,246,.62);border:1px solid var(--border);font-size:.82rem}.type-label{color:var(--text2)}.type-cnt{color:var(--accent);font-family:var(--font-mono);font-weight:900}@media(max-width:720px){.doc-summary{grid-template-columns:1fr}}
+</style>

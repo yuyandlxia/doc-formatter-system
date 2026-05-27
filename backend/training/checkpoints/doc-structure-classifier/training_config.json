@@ -1,0 +1,10 @@
+{
+  "model_type": "char_ngram_multinomial_nb",
+  "alpha": 1.0,
+  "train_samples": 23,
+  "feature_count": 2852,
+  "labels": [
+    "keywords",
+    "paragraph"
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "accuracy": 0.5797,
+  "macro_f1": 0.422,
+  "labels": [
+    "figure",
+    "figure_caption",
+    "footer",
+    "formula",
+    "header",
+    "paragraph",
+    "reference",
+    "table",
+    "table_caption",
+    "title"
+  ],
+  "per_label": {
+    "figure": {
+      "precision": 0.291,
+      "recall": 0.5726,
+      "f1": 0.3859,
+      "support": 496
+    },
+    "figure_caption": {
+      "precision": 0.2237,
+      "recall": 0.4067,
+      "f1": 0.2887,
+      "support": 445
+    },
+    "footer": {
+      "precision": 0.6718,
+      "recall": 0.9874,
+      "f1": 0.7996,
+      "support": 396
+    },
+    "formula": {
+      "precision": 0.1564,
+      "recall": 0.1642,
+      "f1": 0.1602,
+      "support": 201
+    },
+    "header": {
+      "precision": 0.833,
+      "recall": 0.9955,
+      "f1": 0.907,
+      "support": 1774
+    },
+    "paragraph": {
+      "precision": 0.7599,
+      "recall": 0.476,
+      "f1": 0.5853,
+      "support": 3099
+    },
+    "reference": {
+      "precision": 0.3602,
+      "recall": 0.3704,
+      "f1": 0.3652,
+      "support": 459
+    },
+    "table": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 234
+    },
+    "table_caption": {
+      "precision": 0.213,
+      "recall": 0.2279,
+      "f1": 0.2202,
+      "support": 215
+    },
+    "title": {
+      "precision": 0.5117,
+      "recall": 0.5036,
+      "f1": 0.5076,
+      "support": 1392
+    }
+  },
+  "test_samples": 8711
+}

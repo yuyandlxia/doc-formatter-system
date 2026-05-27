@@ -1,0 +1,16 @@
+{
+  "accuracy": 1.0,
+  "macro_f1": 1.0,
+  "labels": [
+    "paragraph"
+  ],
+  "per_label": {
+    "paragraph": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 4
+    }
+  },
+  "test_samples": 4
+}

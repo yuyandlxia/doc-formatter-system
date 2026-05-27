@@ -1,0 +1,27 @@
+{
+  "model_type": "cdla_bbox_gaussian_centroid",
+  "features": [
+    "x",
+    "y",
+    "w",
+    "h",
+    "center_x",
+    "center_y",
+    "area",
+    "aspect"
+  ],
+  "train_samples": 62217,
+  "val_samples": 8711,
+  "label_counts": {
+    "header": 10802,
+    "paragraph": 22568,
+    "reference": 2801,
+    "figure_caption": 4570,
+    "figure": 4622,
+    "table_caption": 1134,
+    "table": 1154,
+    "title": 9331,
+    "footer": 3509,
+    "formula": 1726
+  }
+}
